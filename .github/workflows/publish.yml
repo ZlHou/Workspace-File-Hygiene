@@ -29,6 +29,9 @@ jobs:
       - name: Verify package hygiene
         run: python3 skills/workspace-file-hygiene/scripts/check_file_hygiene.py --scan . --strict-all
 
+      - name: Verify generated skill bundle is up to date
+        run: node scripts/build_skill_bundle.mjs --check
+
       - name: Verify release tag matches package.json version
         if: github.event_name == 'release'
         run: |

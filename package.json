@@ -1,10 +1,14 @@
 {
   "name": "workspace-file-hygiene",
-  "version": "3.2.4",
+  "version": "3.2.5",
   "description": "AI代码文件结构规范（Workspace File Hygiene）：文件系统优先、三层目录、tmpclaude-* 拦截、--json 报告与智能内聚性评估，兼容 DSH、Claude Code、Codex、Antigravity (agy) 与 OpenCode。",
   "type": "module",
   "main": "./lib/index.js",
   "icon": "./skills/workspace-file-hygiene/assets/icon-readme.png",
+  "scripts": {
+    "build": "node scripts/build_skill_bundle.mjs",
+    "check:bundle": "node scripts/build_skill_bundle.mjs --check"
+  },
   "exports": {
     ".": "./lib/index.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
@@ -12,6 +16,7 @@
   },
   "files": [
     "lib/index.js",
+    "lib/skill-content.js",
     "cordis.patch.yml",
     "skills",
     ".claude-plugin",
