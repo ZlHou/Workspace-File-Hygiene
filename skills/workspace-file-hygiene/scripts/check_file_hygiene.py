@@ -72,6 +72,7 @@ ROOT_ALLOWED_EXACT = {
     "package.json",
     "package-lock.json",
     "pnpm-lock.yaml",
+    "cordis.patch.yml",
     "tsconfig.json",
     "Cargo.toml",
     "Cargo.lock",
@@ -266,6 +267,13 @@ def _stem_without_extensions(name: str) -> str:
     return name
 
 
+def _normalize_rel_path(rel_path: str) -> str:
+    normalized = rel_path.replace("\\", "/")
+    while normalized.startswith("./"):
+        normalized = normalized[2:]
+    return normalized.lstrip("/")
+
+
 def check_file(
     rel_path: str,
     *,
@@ -273,7 +281,7 @@ def check_file(
     max_depth: int = 5,
     check_depth: bool = False,
 ) -> list[dict[str, Any]]:
-    normalized = rel_path.replace("\\", "/").lstrip("./")
+    normalized = _normalize_rel_path(rel_path)
     if normalized.startswith(EXEMPT_PATH_PREFIXES):
         return []
 
@@ -461,7 +469,7 @@ def check_low_cohesion_dirs(root: Path, rel_paths: list[str]) -> list[dict[str, 
     checked: set[str] = set()
     issues: list[dict[str, Any]] = []
     for rel_path in rel_paths:
-        normalized = rel_path.replace("\\", "/").lstrip("./")
+        normalized = _normalize_rel_path(rel_path)
         if normalized.startswith(EXEMPT_PATH_PREFIXES):
             continue
         parent_rel = PurePosixPath(normalized).parent.as_posix()

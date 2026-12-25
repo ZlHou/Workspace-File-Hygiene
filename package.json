@@ -1,0 +1,48 @@
+{
+  "name": "workspace-file-hygiene",
+  "version": "3.2.2",
+  "description": "AI代码文件结构规范（Workspace File Hygiene）：文件系统优先、三层目录、tmpclaude-* 拦截、--json 报告与智能内聚性评估，兼容 DSH、Claude Code、Codex、Antigravity (agy) 与 OpenCode。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./skills/workspace-file-hygiene/assets/icon.png",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "skills",
+    ".claude-plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity",
+    "file-hygiene",
+    "repo-structure"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZlHou/Workspace-File-Hygiene.git"
+  },
+  "homepage": "https://github.com/ZlHou/Workspace-File-Hygiene#readme",
+  "bugs": {
+    "url": "https://github.com/ZlHou/Workspace-File-Hygiene/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

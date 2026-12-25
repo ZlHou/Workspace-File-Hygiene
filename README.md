@@ -14,6 +14,12 @@ AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先*
 workspace-file-hygiene/
 ├── .claude-plugin/
 │   └── plugin.json                        # Claude Code 与 DSH Marketplace 通用清单 (v3.2.2)
+├── package.json                           # DSH npm bundle 清单 (dsh.bundle.patch)
+├── cordis.patch.yml                       # DSH Cordis insert 补丁层
+├── lib/
+│   └── index.js                           # 零依赖 ESM Cordis 插件入口
+├── scripts/
+│   └── test_dsh_compat.mjs                # 多版本 DSH 自动化兼容性测试脚本
 ├── skills/
 │   └── workspace-file-hygiene/
 │       ├── SKILL.md                       # 跨宿主标准 Agent Skill 主指令 (v3.2.2)
@@ -28,10 +34,42 @@ workspace-file-hygiene/
 
 ## 多平台安装方式
 
-- **DSH（插件）**：Plugins → Add plugin，填入仓库 URL 或本地路径（原生识别 `.claude-plugin/plugin.json` 与 `skills/`）。
+- **DSH（npm bundle 插件，推荐）**：`dsh plugin add workspace-file-hygiene`（发布到 npm 后生效；或指定 profile：`dsh plugin --profile <name> add workspace-file-hygiene`）。本地 tarball 安装：`dsh plugin add ./workspace-file-hygiene-3.2.2.tgz`。
+- **DSH（插件 UI）**：Plugins → Add plugin，填入仓库 URL 或本地路径（原生识别 `.claude-plugin/plugin.json`、`package.json` 与 `skills/`）。
 - **DSH / Codex / Antigravity (`agy`)（Skill）**：拷入 `<project>/.agents/skills/workspace-file-hygiene` 三端共用。
 - **Claude Code**：`claude --plugin-dir ./workspace-file-hygiene` 或拷入 `~/.claude/skills/workspace-file-hygiene`。
 - **OpenCode**：拷入 `.opencode/skills/workspace-file-hygiene` 或 `~/.config/opencode/skills/workspace-file-hygiene`。
+
+## 发布到 npm 与 DSH 兼容性测试
+
+```bash
+# 本地打包并检查 tarball 内容
+npm pack
+
+# 登录并发布（首次发布 3.2.2 默认指向 latest）
+npm login
+npm publish --access public
+
+# 运行 DSH 代表性版本兼容矩阵（安装 -> plugin add -> --dump-config -> SkillRegistry 挂载与卸载）
+node scripts/test_dsh_compat.mjs
+
+# 扫描 npm 上全部已发布的 @deepseek-ai/dsh 版本
+node scripts/test_dsh_compat.mjs --all
+```
+
+### 已实测 DSH 兼容性矩阵（Node `v22.23.5`）
+
+| DSH 版本 | DSH `engines.node` | Install | `plugin add` | `--dump-config` | Runtime Mount |
+| --- | --- | --- | --- | --- | --- |
+| `0.0.1-rc.5` | - | pass | pass | pass | pass |
+| `0.1.0-rc.8` | - | pass | pass | pass | pass |
+| `0.2.0-rc.2` | - | pass | pass | pass | pass |
+| `0.2.3-alpha.4` | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
+| `0.3.0-rc.4` (`latest`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
+| `0.3.0-rc.5` (`next`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
+| `0.4.0-alpha.1` (`alpha`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
+
+> 说明：本插件本身为零依赖纯 ESM JavaScript（无 `prepare` 构建脚本），且不锁定 `@deepseek-ai/*` peer 版本范围；上述 `engines.node` 约束来自 `@deepseek-ai/dsh` 宿主自身。
 
 ## 校验脚本用法（兼容 Windows / Linux / macOS）
 
