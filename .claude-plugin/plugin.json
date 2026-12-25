@@ -1,0 +1,15 @@
+{
+  "name": "workspace-file-hygiene",
+  "version": "3.2.2",
+  "description": "AI代码文件结构规范（Workspace File Hygiene）：文件系统优先、三层目录、tmpclaude-* 拦截、--json 报告与智能内聚性评估，兼容 DSH、Claude Code、Codex、Antigravity (agy) 与 OpenCode。",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "claude-code",
+    "codex",
+    "opencode",
+    "antigravity",
+    "file-hygiene",
+    "repo-structure"
+  ]
+}

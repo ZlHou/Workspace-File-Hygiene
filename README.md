@@ -1,0 +1,68 @@
+<p align="center">
+  <img src="skills/workspace-file-hygiene/assets/icon.png" alt="AI代码文件结构规范 icon" width="128" />
+</p>
+
+# AI代码文件结构规范（Workspace File Hygiene v3.2.2）
+
+AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先**，有无 Git 均可直接运行）。覆盖提示层（`AGENTS.md` 嵌套规则）、验证层（`pre-commit` / `--json` CI 门禁）与强制层（Hook 三件套说明），拦截纯数字命名（`1.py`、`2.md`）、`tmpclaude-*`、开头/后缀序号、重复副本（`report(1).md`）、临时文件、产物层污染、根目录散落与过深层级，并对空目录、重复内容与低内聚目录给出结构化提示。
+
+**同时兼容**：DeepSeek Harness (**DSH**)、**Claude Code**、**Codex**、**Antigravity (`agy`)**、**OpenCode**，并附 GitHub Copilot / Cursor 规则接入说明。
+
+## 目录结构
+
+```text
+workspace-file-hygiene/
+├── .claude-plugin/
+│   └── plugin.json                        # Claude Code 与 DSH Marketplace 通用清单 (v3.2.2)
+├── skills/
+│   └── workspace-file-hygiene/
+│       ├── SKILL.md                       # 跨宿主标准 Agent Skill 主指令 (v3.2.2)
+│       ├── scripts/
+│       │   └── check_file_hygiene.py      # 零依赖、文件系统优先检查脚本 (v3.2.2)
+│       └── assets/
+│           ├── AGENTS_hygiene_snippet.md  # 项目常驻规则片段
+│           └── icon.png                   # 透明背景 PNG 图标
+├── README.md
+└── LICENSE
+```
+
+## 多平台安装方式
+
+- **DSH（插件）**：Plugins → Add plugin，填入仓库 URL 或本地路径（原生识别 `.claude-plugin/plugin.json` 与 `skills/`）。
+- **DSH / Codex / Antigravity (`agy`)（Skill）**：拷入 `<project>/.agents/skills/workspace-file-hygiene` 三端共用。
+- **Claude Code**：`claude --plugin-dir ./workspace-file-hygiene` 或拷入 `~/.claude/skills/workspace-file-hygiene`。
+- **OpenCode**：拷入 `.opencode/skills/workspace-file-hygiene` 或 `~/.config/opencode/skills/workspace-file-hygiene`。
+
+## 校验脚本用法（兼容 Windows / Linux / macOS）
+
+> 注意：`--scan`、`--worktree`、`--staged`、`--check-path` 四个模式**互相排斥**，每次只传一个。
+
+```bash
+# 默认全量体检当前目录（文件系统优先，有无 Git 均可）
+python skills/workspace-file-hygiene/scripts/check_file_hygiene.py
+
+# 指定目录体检并输出结构化 JSON 报告（重复文件仅检测 >= 64 字节且含 path + related_paths 数组）
+python skills/workspace-file-hygiene/scripts/check_file_hygiene.py --scan path/to/project --json
+
+# 工作区增量巡检（无 Git 目录自动回退轻量文件扫描，跳过 empty-dir/duplicate-content 噪音）
+python skills/workspace-file-hygiene/scripts/check_file_hygiene.py --worktree
+
+# Git pre-commit 钩子（仅检查本次新增/复制的暂存文件）
+python skills/workspace-file-hygiene/scripts/check_file_hygiene.py --staged
+
+# 写前单路径校验（接入 PreToolUse 钩子）
+python skills/workspace-file-hygiene/scripts/check_file_hygiene.py --check-path src/auth/1.py
+```
+
+### 规则级别与严格选项
+
+- **默认阻断（`error`，exit 1）**：`root-stray`、`temp-file`、`output-layer-polluted`、`pure-numeric`、`copy-parens`、`leading-number`、`version-suffix`、`max-depth`。
+- **默认提示（`warning`，exit 0）**：`cohesion-cluster`、`cohesion-mixed-languages`、`empty-dir`、`duplicate-content`（仅检测 `>= 64` 字节文件，忽略 `__init__.py` / `.gitkeep` / `.keep`）、`gitignore-missing`、`gitignore-incomplete`。
+- **`--strict-flat`**：**启用** `docs-flat` 阻断检查，并将 `cohesion-cluster`、`cohesion-mixed-languages` 升为 `error`。
+- **`--strict-all`**：**包含 `--strict-flat`**，并将**全部** `warning`（含 `empty-dir`、`duplicate-content`、`cohesion-*`、`gitignore-*`）升为 `error`（同时传入两者等同于 `--strict-all`）。
+
+退出码：`0` 通过（或仅 warning）、`1` 存在阻断性 error、`2` 目标路径不存在或非目录/参数错误。
+
+## License
+
+MIT
