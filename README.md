@@ -57,13 +57,24 @@ node scripts/test_dsh_compat.mjs
 node scripts/test_dsh_compat.mjs --all
 ```
 
-### 已实测 DSH 兼容性矩阵（Node `v22.23.5`）
+### 已实测 DSH 兼容性矩阵（Node `v22.23.5`，全量 57 个已发布版本）
+
+全量执行 `node scripts/test_dsh_compat.mjs --all` 覆盖 npm 上 `0.0.1-rc.1` ~ `0.4.0-alpha.1` 共 **57 个版本**：
+- **53 / 57 完全通过**（`install`、`dsh plugin add`、`--dump-config`、`SkillRegistry` 挂载/读取/卸载全部 `pass`）。
+- 仅 **4 个历史版本**在宿主侧失败（均非本插件本身问题）：
+  - `0.0.1-rc.1`：`install` 阶段依赖解析失败
+  - `0.0.1-rc.2`：`install` 阶段报 `No authorization header was set for the request.`
+  - `0.1.6-alpha.1`：`dsh plugin add` 在 `@deepseek-ai/dsh/lib/bin.js:168:23` 异常退出
+  - `0.2.3-alpha.1`：`dsh plugin add` 在 `@deepseek-ai/dsh/lib/bin.js:25:33` 异常退出
+
+代表性分水岭版本结果：
 
 | DSH 版本 | DSH `engines.node` | Install | `plugin add` | `--dump-config` | Runtime Mount |
 | --- | --- | --- | --- | --- | --- |
 | `0.0.1-rc.5` | - | pass | pass | pass | pass |
 | `0.1.0-rc.8` | - | pass | pass | pass | pass |
 | `0.2.0-rc.2` | - | pass | pass | pass | pass |
+| `0.2.2-rc.5` | `>=24.9.0` | pass | pass | pass | pass |
 | `0.2.3-alpha.4` | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
 | `0.3.0-rc.4` (`latest`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
 | `0.3.0-rc.5` (`next`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
