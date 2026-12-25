@@ -6,7 +6,7 @@
   中文 | <a href="README.en.md">English</a>
 </p>
 
-# AI代码文件结构规范（Workspace File Hygiene v3.2.3）
+# AI代码文件结构规范（Workspace File Hygiene v3.2.4）
 
 AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先**，有无 Git 均可直接运行）。覆盖提示层（`AGENTS.md` 嵌套规则）、验证层（`pre-commit` / `--json` CI 门禁）与强制层（Hook 三件套说明），拦截纯数字命名（`1.py`、`2.md`）、`tmpclaude-*`、开头/后缀序号、重复副本（`report(1).md`）、临时文件、产物层污染、根目录散落与过深层级，并对空目录、重复内容与低内聚目录给出结构化提示。
 
@@ -17,7 +17,7 @@ AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先*
 ```text
 workspace-file-hygiene/
 ├── .claude-plugin/
-│   └── plugin.json                        # Claude Code 与 DSH Marketplace 通用清单 (v3.2.3)
+│   └── plugin.json                        # Claude Code 与 DSH Marketplace 通用清单 (v3.2.4)
 ├── package.json                           # DSH npm bundle 清单 (dsh.bundle.patch)
 ├── cordis.patch.yml                       # DSH Cordis insert 补丁层
 ├── lib/
@@ -31,7 +31,8 @@ workspace-file-hygiene/
 │       │   └── check_file_hygiene.py      # 零依赖、文件系统优先检查脚本 (v3.2.2)
 │       └── assets/
 │           ├── AGENTS_hygiene_snippet.md  # 项目常驻规则片段
-│           └── icon.png                   # 透明背景 PNG 图标
+│           ├── icon-readme.png            # 256×256 轻量图标 (~33 KiB，用于 npm/DSH 元信息与 README)
+│           └── icon.png                   # 1024×1024 高清母图
 ├── README.md
 ├── README.en.md
 └── LICENSE
@@ -39,7 +40,7 @@ workspace-file-hygiene/
 
 ## 多平台安装方式
 
-- **DSH（npm bundle 插件，推荐）**：`dsh plugin add workspace-file-hygiene`（或指定 profile：`dsh plugin --profile <name> add workspace-file-hygiene`）。本地 tarball 安装：`dsh plugin add ./workspace-file-hygiene-3.2.3.tgz`。
+- **DSH（npm bundle 插件，推荐）**：`dsh plugin add workspace-file-hygiene`（或指定 profile：`dsh plugin --profile <name> add workspace-file-hygiene`）。本地 tarball 安装：`dsh plugin add ./workspace-file-hygiene-3.2.4.tgz`。
 - **DSH（插件 UI）**：Plugins → Add plugin，填入仓库 URL 或本地路径（原生识别 `.claude-plugin/plugin.json`、`package.json` 与 `skills/`）。
 - **DSH / Codex / Antigravity (`agy`)（Skill）**：拷入 `<project>/.agents/skills/workspace-file-hygiene` 三端共用。
 - **Claude Code**：`claude --plugin-dir ./workspace-file-hygiene` 或拷入 `~/.claude/skills/workspace-file-hygiene`。

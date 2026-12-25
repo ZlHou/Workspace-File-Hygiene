@@ -6,7 +6,7 @@
   <a href="README.md">中文</a> | English
 </p>
 
-# Workspace File Hygiene (v3.2.3)
+# Workspace File Hygiene (v3.2.4)
 
 A **filesystem-first** workspace and documentation hygiene plugin / Agent Skill for AI-assisted coding (works with or without Git). It covers the prompt layer (nested `AGENTS.md` rules), verification layer (`pre-commit` / `--json` CI gates), and enforcement layer (3-hook setup guide). It blocks pure-numeric names (`1.py`, `2.md`), `tmpclaude-*`, leading/trailing sequence numbers, duplicate copies (`report(1).md`), temporary files, polluted output layers, root-level stray files, and excessive nesting depth, while reporting structured warnings for empty directories, duplicate file content, and low-cohesion folders.
 
@@ -17,7 +17,7 @@ A **filesystem-first** workspace and documentation hygiene plugin / Agent Skill 
 ```text
 workspace-file-hygiene/
 ├── .claude-plugin/
-│   └── plugin.json                        # Claude Code & DSH Marketplace manifest (v3.2.3)
+│   └── plugin.json                        # Claude Code & DSH Marketplace manifest (v3.2.4)
 ├── package.json                           # DSH npm bundle manifest (dsh.bundle.patch)
 ├── cordis.patch.yml                       # DSH Cordis insert patch layer
 ├── lib/
@@ -31,7 +31,8 @@ workspace-file-hygiene/
 │       │   └── check_file_hygiene.py      # Zero-dependency filesystem-first checker (v3.2.2)
 │       └── assets/
 │           ├── AGENTS_hygiene_snippet.md  # Project-level persistent rule snippet
-│           └── icon.png                   # Transparent PNG icon
+│           ├── icon-readme.png            # 256×256 lightweight icon (~33 KiB, used by npm/DSH metadata & README)
+│           └── icon.png                   # 1024×1024 high-res master icon
 ├── README.md
 ├── README.en.md
 └── LICENSE
@@ -39,7 +40,7 @@ workspace-file-hygiene/
 
 ## Installation
 
-- **DSH (npm bundle plugin, recommended)**: `dsh plugin add workspace-file-hygiene` (or target a profile: `dsh plugin --profile <name> add workspace-file-hygiene`). Local tarball install: `dsh plugin add ./workspace-file-hygiene-3.2.3.tgz`.
+- **DSH (npm bundle plugin, recommended)**: `dsh plugin add workspace-file-hygiene` (or target a profile: `dsh plugin --profile <name> add workspace-file-hygiene`). Local tarball install: `dsh plugin add ./workspace-file-hygiene-3.2.4.tgz`.
 - **DSH (Plugin UI)**: Plugins → Add plugin, and paste the repository URL or local path (recognizes `.claude-plugin/plugin.json`, `package.json`, and `skills/`).
 - **DSH / Codex / Antigravity (`agy`) (Skill)**: copy into `<project>/.agents/skills/workspace-file-hygiene` to share across all three tools.
 - **Claude Code**: `claude --plugin-dir ./workspace-file-hygiene` or copy into `~/.claude/skills/workspace-file-hygiene`.
