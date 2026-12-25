@@ -1,8 +1,12 @@
 <p align="center">
-  <img src="skills/workspace-file-hygiene/assets/icon.png" alt="AI代码文件结构规范 icon" width="128" />
+  <img src="https://raw.githubusercontent.com/ZlHou/Workspace-File-Hygiene/main/skills/workspace-file-hygiene/assets/icon.png" alt="AI代码文件结构规范 icon" width="128" />
 </p>
 
-# AI代码文件结构规范（Workspace File Hygiene v3.2.2）
+<p align="center">
+  中文 | <a href="README.en.md">English</a>
+</p>
+
+# AI代码文件结构规范（Workspace File Hygiene v3.2.3）
 
 AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先**，有无 Git 均可直接运行）。覆盖提示层（`AGENTS.md` 嵌套规则）、验证层（`pre-commit` / `--json` CI 门禁）与强制层（Hook 三件套说明），拦截纯数字命名（`1.py`、`2.md`）、`tmpclaude-*`、开头/后缀序号、重复副本（`report(1).md`）、临时文件、产物层污染、根目录散落与过深层级，并对空目录、重复内容与低内聚目录给出结构化提示。
 
@@ -13,7 +17,7 @@ AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先*
 ```text
 workspace-file-hygiene/
 ├── .claude-plugin/
-│   └── plugin.json                        # Claude Code 与 DSH Marketplace 通用清单 (v3.2.2)
+│   └── plugin.json                        # Claude Code 与 DSH Marketplace 通用清单 (v3.2.3)
 ├── package.json                           # DSH npm bundle 清单 (dsh.bundle.patch)
 ├── cordis.patch.yml                       # DSH Cordis insert 补丁层
 ├── lib/
@@ -29,12 +33,13 @@ workspace-file-hygiene/
 │           ├── AGENTS_hygiene_snippet.md  # 项目常驻规则片段
 │           └── icon.png                   # 透明背景 PNG 图标
 ├── README.md
+├── README.en.md
 └── LICENSE
 ```
 
 ## 多平台安装方式
 
-- **DSH（npm bundle 插件，推荐）**：`dsh plugin add workspace-file-hygiene`（发布到 npm 后生效；或指定 profile：`dsh plugin --profile <name> add workspace-file-hygiene`）。本地 tarball 安装：`dsh plugin add ./workspace-file-hygiene-3.2.2.tgz`。
+- **DSH（npm bundle 插件，推荐）**：`dsh plugin add workspace-file-hygiene`（或指定 profile：`dsh plugin --profile <name> add workspace-file-hygiene`）。本地 tarball 安装：`dsh plugin add ./workspace-file-hygiene-3.2.3.tgz`。
 - **DSH（插件 UI）**：Plugins → Add plugin，填入仓库 URL 或本地路径（原生识别 `.claude-plugin/plugin.json`、`package.json` 与 `skills/`）。
 - **DSH / Codex / Antigravity (`agy`)（Skill）**：拷入 `<project>/.agents/skills/workspace-file-hygiene` 三端共用。
 - **Claude Code**：`claude --plugin-dir ./workspace-file-hygiene` 或拷入 `~/.claude/skills/workspace-file-hygiene`。
@@ -42,11 +47,13 @@ workspace-file-hygiene/
 
 ## 发布到 npm 与 DSH 兼容性测试
 
+本仓库已配置 GitHub Actions **npm Trusted Publishing（OIDC + Provenance）**（[.github/workflows/publish.yml](.github/workflows/publish.yml)），创建新的 GitHub Release（如 `v3.2.4`）即可自动发布到 npm。
+
 ```bash
 # 本地打包并检查 tarball 内容
 npm pack
 
-# 登录并发布（首次发布 3.2.2 默认指向 latest）
+# 手动发布（如需首次本地发布）
 npm login
 npm publish --access public
 

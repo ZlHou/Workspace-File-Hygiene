@@ -48,6 +48,8 @@ VERSION = "3.2.2"
 
 ROOT_ALLOWED_EXACT = {
     "README.md",
+    "README.en.md",
+    "README.zh-CN.md",
     "AGENTS.md",
     "CLAUDE.md",
     "CLAUDE.local.md",
