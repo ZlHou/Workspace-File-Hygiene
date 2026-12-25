@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ZlHou/Workspace-File-Hygiene/main/skills/workspace-file-hygiene/assets/icon.png" alt="Workspace File Hygiene icon" width="128" />
+  <img src="https://cdn.jsdelivr.net/gh/ZlHou/Workspace-File-Hygiene@main/skills/workspace-file-hygiene/assets/icon-readme.png" alt="Workspace File Hygiene icon" width="128" height="128" />
 </p>
 
 <p align="center">
