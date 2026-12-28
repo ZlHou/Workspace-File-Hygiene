@@ -15,7 +15,7 @@
   <a href="https://github.com/ZlHou/Workspace-File-Hygiene/commits/main"><img src="https://img.shields.io/github/last-commit/ZlHou/Workspace-File-Hygiene?style=flat-square&color=8250df" alt="last commit" height="20" /></a>
   <br />
   <img src="https://img.shields.io/badge/dependencies-0-1a7f37?style=flat-square" alt="zero dependencies" height="20" />
-  <img src="https://img.shields.io/badge/DSH-53%2F57%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
+  <img src="https://img.shields.io/badge/DSH-56%2F60%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-57606a?style=flat-square" alt="supported platforms" height="20" />
 </p>
 
@@ -33,7 +33,7 @@ A **filesystem-first** workspace and documentation hygiene plugin / Agent Skill 
 | **Security & dependencies** | **Zero runtime dependencies**, no install-time build scripts, unminified readable code |
 | **Permissions** | - DSH plugin runtime: **no filesystem reads/writes, no network requests, no subprocesses, and no environment variable reads**; registers static skill instructions in memory on `ctx.skills`<br>- Checker script [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py): runs only when explicitly invoked by the user, agent, or hook; performs **read-only** directory/name scanning and never deletes or modifies files |
 | **Screenshots** | Headless skill/rules bundle with no custom Web UI panels (the plugin marketplace icon is shown above) |
-| **Compatibility notes** | - DSH: tested across **57 published versions** (`0.0.1-rc.1` – `0.4.0-alpha.1`), **53 / 57 passed completely** (see table below)<br>- Node.js: no host version lock declared by this plugin; `engines.node` below comes from `@deepseek-ai/dsh`<br>- Other hosts: Claude Code, Codex, Antigravity (`agy`), OpenCode<br>- Checker script: Windows / Linux / macOS, stdlib-only Python |
+| **Compatibility notes** | - DSH: tested across **60 published versions** (`0.0.1-rc.1` – `0.4.0-rc.1`), **56 / 60 passed completely** (see table below)<br>- Node.js: no host version lock declared by this plugin; `engines.node` below comes from `@deepseek-ai/dsh`<br>- Other hosts: Claude Code, Codex, Antigravity (`agy`), OpenCode<br>- Checker script: Windows / Linux / macOS, stdlib-only Python |
 
 ## Installation
 
@@ -61,8 +61,8 @@ npm install workspace-file-hygiene
 
 ## DSH Compatibility
 
-Tested across **57 published versions** (`0.0.1-rc.1` – `0.4.0-alpha.1`, Node `v22.23.5`):
-- **53 / 57 passed completely** (install, load, config composition, and skill registration all passed).
+Tested across **60 published versions** (`0.0.1-rc.1` – `0.4.0-rc.1`, Node `v22.23.5`):
+- **56 / 60 passed completely** (install, load, config composition, and skill registration all passed).
 - Only **4 historical releases** failed due to host-side issues (none caused by this plugin):
   - `0.0.1-rc.1`: host dependency resolution failed during install
   - `0.0.1-rc.2`: host install failed with `No authorization header was set for the request.`
@@ -78,9 +78,11 @@ Representative milestone versions:
 | `0.2.0-rc.2` | - | pass |
 | `0.2.2-rc.5` | `>=24.9.0` | pass |
 | `0.2.3-alpha.4` | `^24.22.3 \|\| >=26.13.1` | pass |
-| `0.3.0-rc.4` (`latest`) | `^24.22.3 \|\| >=26.13.1` | pass |
-| `0.3.0-rc.5` (`next`) | `^24.22.3 \|\| >=26.13.1` | pass |
-| `0.4.0-alpha.1` (`alpha`) | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.3.0-rc.4` | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.3.0-rc.5` | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.4.0-alpha.1` | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.4.0-alpha.3` (`alpha`) | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.4.0-rc.1` (`latest` / `next`) | `^24.22.3 \|\| >=26.13.1` | pass |
 
 > Note: This plugin is zero-dependency pure ESM JavaScript and does not pin `@deepseek-ai/*` version ranges. The `engines.node` constraint above comes from the `@deepseek-ai/dsh` host itself.
 

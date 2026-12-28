@@ -1,0 +1,56 @@
+name: Daily DSH Compatibility Check
+
+on:
+  schedule:
+    # Daily at 06:00 JST (UTC+9) = 21:00 UTC
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-dsh:
+    name: Check latest @deepseek-ai/dsh compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Check for new DSH versions and run compatibility tests
+        id: check
+        run: node scripts/check_dsh_update.mjs
+
+      - name: Commit updated README and compatibility state
+        if: steps.check.outputs.status == 'updated'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README.en.md .github/dsh-compat-state.json
+          git commit -m "docs: verify compatibility with DSH ${{ steps.check.outputs.new_versions }} (${{ steps.check.outputs.passed }}/${{ steps.check.outputs.total }}) [skip ci]"
+          git push origin HEAD:main
+
+      - name: Open or update issue when incompatible DSH release is detected
+        if: steps.check.outputs.status == 'incompatible'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="DSH compatibility issue: ${{ steps.check.outputs.failed_versions }}"
+          EXISTING="$(gh issue list --state open --label dsh-compat --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)"
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file .github/dsh-compat-failure.md
+          else
+            gh label create dsh-compat --color cf222e --description "Automated DSH compatibility alert" 2>/dev/null || true
+            gh issue create --title "$TITLE" --label dsh-compat --body-file .github/dsh-compat-failure.md
+          fi
