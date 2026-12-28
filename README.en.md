@@ -6,89 +6,83 @@
   <a href="README.md">中文</a> | English
 </p>
 
-# Workspace File Hygiene (v3.2.4)
+<h1 align="center">Workspace File Hygiene (v3.2.6)</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/v/workspace-file-hygiene?style=flat-square&color=0969da" alt="npm version" height="20" /></a>
+  <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/dt/workspace-file-hygiene?style=flat-square&color=1a7f37" alt="npm downloads" height="20" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/workspace-file-hygiene?style=flat-square&color=0969da" alt="license" height="20" /></a>
+  <a href="https://github.com/ZlHou/Workspace-File-Hygiene/commits/main"><img src="https://img.shields.io/github/last-commit/ZlHou/Workspace-File-Hygiene?style=flat-square&color=8250df" alt="last commit" height="20" /></a>
+  <br />
+  <img src="https://img.shields.io/badge/dependencies-0-1a7f37?style=flat-square" alt="zero dependencies" height="20" />
+  <img src="https://img.shields.io/badge/DSH-53%2F57%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-57606a?style=flat-square" alt="supported platforms" height="20" />
+</p>
 
 A **filesystem-first** workspace and documentation hygiene plugin / Agent Skill for AI-assisted coding (works with or without Git). It covers the prompt layer (nested `AGENTS.md` rules), verification layer (`pre-commit` / `--json` CI gates), and enforcement layer (3-hook setup guide). It blocks pure-numeric names (`1.py`, `2.md`), `tmpclaude-*`, leading/trailing sequence numbers, duplicate copies (`report(1).md`), temporary files, polluted output layers, root-level stray files, and excessive nesting depth, while reporting structured warnings for empty directories, duplicate file content, and low-cohesion folders.
 
 **Compatible with**: DeepSeek Harness (**DSH**), **Claude Code**, **Codex**, **Antigravity (`agy`)**, and **OpenCode** (plus guidance for GitHub Copilot and Cursor rules).
 
-## Repository Layout
+## Trust Signals
 
-```text
-workspace-file-hygiene/
-├── .claude-plugin/
-│   └── plugin.json                        # Claude Code & DSH Marketplace manifest (v3.2.4)
-├── package.json                           # DSH npm bundle manifest (dsh.bundle.patch)
-├── cordis.patch.yml                       # DSH Cordis insert patch layer
-├── lib/
-│   └── index.js                           # Zero-dependency ESM Cordis plugin entry
-├── scripts/
-│   └── test_dsh_compat.mjs                # Multi-version DSH compatibility test runner
-├── skills/
-│   └── workspace-file-hygiene/
-│       ├── SKILL.md                       # Cross-host Agent Skill instructions (v3.2.2)
-│       ├── scripts/
-│       │   └── check_file_hygiene.py      # Zero-dependency filesystem-first checker (v3.2.2)
-│       └── assets/
-│           ├── AGENTS_hygiene_snippet.md  # Project-level persistent rule snippet
-│           ├── icon-readme.png            # 256×256 lightweight icon (~33 KiB, used by npm/DSH metadata & README)
-│           └── icon.png                   # 1024×1024 high-res master icon
-├── README.md
-├── README.en.md
-└── LICENSE
-```
+| Signal | Details |
+| --- | --- |
+| **Install command** | `dsh plugin add workspace-file-hygiene` (or target a profile: `dsh plugin --profile web add workspace-file-hygiene`) |
+| **Supported profiles** | Any DSH profile mounting `ctx.skills` (e.g. `web`, `headless`, `default`, or custom profiles); contributes only this skill without modifying other plugins |
+| **License** | [MIT](LICENSE) |
+| **Security & dependencies** | **Zero runtime dependencies**, no install-time build scripts, unminified readable code |
+| **Permissions** | - DSH plugin runtime: **no filesystem reads/writes, no network requests, no subprocesses, and no environment variable reads**; registers static skill instructions in memory on `ctx.skills`<br>- Checker script [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py): runs only when explicitly invoked by the user, agent, or hook; performs **read-only** directory/name scanning and never deletes or modifies files |
+| **Screenshots** | Headless skill/rules bundle with no custom Web UI panels (the plugin marketplace icon is shown above) |
+| **Compatibility notes** | - DSH: tested across **57 published versions** (`0.0.1-rc.1` – `0.4.0-alpha.1`), **53 / 57 passed completely** (see table below)<br>- Node.js: no host version lock declared by this plugin; `engines.node` below comes from `@deepseek-ai/dsh`<br>- Other hosts: Claude Code, Codex, Antigravity (`agy`), OpenCode<br>- Checker script: Windows / Linux / macOS, stdlib-only Python |
 
 ## Installation
 
-- **DSH (npm bundle plugin, recommended)**: `dsh plugin add workspace-file-hygiene` (or target a profile: `dsh plugin --profile <name> add workspace-file-hygiene`). Local tarball install: `dsh plugin add ./workspace-file-hygiene-3.2.4.tgz`.
-- **DSH (Plugin UI)**: Plugins → Add plugin, and paste the repository URL or local path (recognizes `.claude-plugin/plugin.json`, `package.json`, and `skills/`).
-- **DSH / Codex / Antigravity (`agy`) (Skill)**: copy into `<project>/.agents/skills/workspace-file-hygiene` to share across all three tools.
-- **Claude Code**: `claude --plugin-dir ./workspace-file-hygiene` or copy into `~/.claude/skills/workspace-file-hygiene`.
-- **OpenCode**: copy into `.opencode/skills/workspace-file-hygiene` or `~/.config/opencode/skills/workspace-file-hygiene`.
+### Option 1: Install via Agent Conversation (Recommended)
 
-## Publishing to npm & DSH Compatibility Testing
+Send the following prompt to your AI agent (DSH, Claude Code, Codex, Antigravity, OpenCode, etc.) to install automatically:
 
-This repository uses GitHub Actions **npm Trusted Publishing (OIDC + Provenance)** ([.github/workflows/publish.yml](.github/workflows/publish.yml)). Creating a new GitHub Release (e.g. `v3.2.4`) automatically publishes to npm.
-
-```bash
-# Pack locally and inspect tarball contents
-npm pack
-
-# Manual publish (if ever needed)
-npm login
-npm publish --access public
-
-# Run representative DSH compatibility matrix (install -> plugin add -> --dump-config -> SkillRegistry mount/dispose)
-node scripts/test_dsh_compat.mjs
-
-# Sweep every @deepseek-ai/dsh version published on npm
-node scripts/test_dsh_compat.mjs --all
+```text
+Please install the workspace-file-hygiene plugin (https://github.com/ZlHou/Workspace-File-Hygiene). If DSH plugins are supported in this environment, prefer running `dsh plugin add workspace-file-hygiene`; otherwise install it as a Skill under `.agents/skills/`.
 ```
 
-### Verified DSH Compatibility Matrix (Node `v22.23.5`, all 57 published versions)
+### Option 2: Install via npm / DSH CLI
 
-Running `node scripts/test_dsh_compat.mjs --all` across all **57 versions** (`0.0.1-rc.1` – `0.4.0-alpha.1`) on npm:
-- **53 / 57 passed completely** (`install`, `dsh plugin add`, `--dump-config`, and `SkillRegistry` mount/get/dispose all passed).
-- Only **4 historical host releases** failed on the DSH side (none caused by this plugin):
-  - `0.0.1-rc.1`: dependency resolution failed during `install`
-  - `0.0.1-rc.2`: `install` failed with `No authorization header was set for the request.`
-  - `0.1.6-alpha.1`: `dsh plugin add` crashed at `@deepseek-ai/dsh/lib/bin.js:168:23`
-  - `0.2.3-alpha.1`: `dsh plugin add` crashed at `@deepseek-ai/dsh/lib/bin.js:25:33`
+```bash
+# Install as a DSH plugin (recommended)
+dsh plugin add workspace-file-hygiene
+# Or target a specific profile
+dsh plugin --profile web add workspace-file-hygiene
+
+# Or install the package directly from npm
+npm install workspace-file-hygiene
+```
+
+> DSH users can also open **Plugins → Add plugin** and enter `workspace-file-hygiene` or the repository URL.
+
+## DSH Compatibility
+
+Tested across **57 published versions** (`0.0.1-rc.1` – `0.4.0-alpha.1`, Node `v22.23.5`):
+- **53 / 57 passed completely** (install, load, config composition, and skill registration all passed).
+- Only **4 historical releases** failed due to host-side issues (none caused by this plugin):
+  - `0.0.1-rc.1`: host dependency resolution failed during install
+  - `0.0.1-rc.2`: host install failed with `No authorization header was set for the request.`
+  - `0.1.6-alpha.1`: host `dsh plugin add` crashed (`lib/bin.js:168:23`)
+  - `0.2.3-alpha.1`: host `dsh plugin add` crashed (`lib/bin.js:25:33`)
 
 Representative milestone versions:
 
-| DSH Version | DSH `engines.node` | Install | `plugin add` | `--dump-config` | Runtime Mount |
-| --- | --- | --- | --- | --- | --- |
-| `0.0.1-rc.5` | - | pass | pass | pass | pass |
-| `0.1.0-rc.8` | - | pass | pass | pass | pass |
-| `0.2.0-rc.2` | - | pass | pass | pass | pass |
-| `0.2.2-rc.5` | `>=24.9.0` | pass | pass | pass | pass |
-| `0.2.3-alpha.4` | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
-| `0.3.0-rc.4` (`latest`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
-| `0.3.0-rc.5` (`next`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
-| `0.4.0-alpha.1` (`alpha`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
+| DSH Version | DSH `engines.node` | Status |
+| --- | --- | --- |
+| `0.0.1-rc.5` | - | pass |
+| `0.1.0-rc.8` | - | pass |
+| `0.2.0-rc.2` | - | pass |
+| `0.2.2-rc.5` | `>=24.9.0` | pass |
+| `0.2.3-alpha.4` | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.3.0-rc.4` (`latest`) | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.3.0-rc.5` (`next`) | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.4.0-alpha.1` (`alpha`) | `^24.22.3 \|\| >=26.13.1` | pass |
 
-> Note: This plugin is zero-dependency pure ESM JavaScript (no `prepare` build script) and does not pin `@deepseek-ai/*` peer version ranges. The `engines.node` constraint above comes from the `@deepseek-ai/dsh` host itself.
+> Note: This plugin is zero-dependency pure ESM JavaScript and does not pin `@deepseek-ai/*` version ranges. The `engines.node` constraint above comes from the `@deepseek-ai/dsh` host itself.
 
 ## Checker Script Usage (Windows / Linux / macOS)
 

@@ -6,89 +6,83 @@
   中文 | <a href="README.en.md">English</a>
 </p>
 
-# AI代码文件结构规范（Workspace File Hygiene v3.2.4）
+<h1 align="center">AI代码文件结构规范（Workspace File Hygiene v3.2.6）</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/v/workspace-file-hygiene?style=flat-square&color=0969da" alt="npm version" height="20" /></a>
+  <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/dt/workspace-file-hygiene?style=flat-square&color=1a7f37" alt="npm downloads" height="20" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/workspace-file-hygiene?style=flat-square&color=0969da" alt="license" height="20" /></a>
+  <a href="https://github.com/ZlHou/Workspace-File-Hygiene/commits/main"><img src="https://img.shields.io/github/last-commit/ZlHou/Workspace-File-Hygiene?style=flat-square&color=8250df" alt="last commit" height="20" /></a>
+  <br />
+  <img src="https://img.shields.io/badge/dependencies-0-1a7f37?style=flat-square" alt="zero dependencies" height="20" />
+  <img src="https://img.shields.io/badge/DSH-53%2F57%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-57606a?style=flat-square" alt="supported platforms" height="20" />
+</p>
 
 AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先**，有无 Git 均可直接运行）。覆盖提示层（`AGENTS.md` 嵌套规则）、验证层（`pre-commit` / `--json` CI 门禁）与强制层（Hook 三件套说明），拦截纯数字命名（`1.py`、`2.md`）、`tmpclaude-*`、开头/后缀序号、重复副本（`report(1).md`）、临时文件、产物层污染、根目录散落与过深层级，并对空目录、重复内容与低内聚目录给出结构化提示。
 
 **同时兼容**：DeepSeek Harness (**DSH**)、**Claude Code**、**Codex**、**Antigravity (`agy`)**、**OpenCode**，并附 GitHub Copilot / Cursor 规则接入说明。
 
-## 目录结构
+## Trust Signals（安装、权限与可信信息）
+
+| 维度 | 说明 |
+| --- | --- |
+| **安装命令（Install）** | `dsh plugin add workspace-file-hygiene`（指定 profile：`dsh plugin --profile web add workspace-file-hygiene`） |
+| **支持 Profile（Supported Profiles）** | 支持任意挂载 `ctx.skills` 服务的 DSH profile（如 `web`、`headless`、`default` / 自定义 profile）；仅注入本技能，不影响其他插件 |
+| **许可证（License）** | [MIT](LICENSE) |
+| **安全与依赖** | **0 运行时依赖**、无安装期构建脚本、无压缩/混淆代码 |
+| **权限边界（Permissions）** | - DSH 插件运行时：**无文件读取/写入、无网络请求、无子进程调用、无环境变量读取**，仅在内存中向 `ctx.skills` 注册静态技能说明<br>- 校验脚本 [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py)：仅在用户、Agent 或 Hook 显式调用时执行**只读**目录遍历与命名检查，不会自动删除或修改文件 |
+| **界面截图（Screenshots）** | 本插件为无界面（headless）Skill / 规则插件，不注入自定义 Web UI 面板（顶部图标即插件商店图标） |
+| **兼容性说明（Compatibility）** | - DSH：已实测 `0.0.1-rc.1` ~ `0.4.0-alpha.1` 共 **57 个已发布版本**，**53 / 57 完全通过**（详见下方兼容性表）<br>- 宿主 Node 要求：本插件无硬性版本锁，表中的 `engines.node` 来自 `@deepseek-ai/dsh` 宿主<br>- 其他宿主：兼容 Claude Code、Codex、Antigravity (`agy`)、OpenCode<br>- 校验脚本：兼容 Windows / Linux / macOS，纯标准库 Python |
+
+## 安装方式
+
+### 方式一：通过 Agent 对话安装（推荐）
+
+直接对你的 AI Agent（DSH、Claude Code、Codex、Antigravity、OpenCode 等）发送以下指令即可自动完成安装：
 
 ```text
-workspace-file-hygiene/
-├── .claude-plugin/
-│   └── plugin.json                        # Claude Code 与 DSH Marketplace 通用清单 (v3.2.4)
-├── package.json                           # DSH npm bundle 清单 (dsh.bundle.patch)
-├── cordis.patch.yml                       # DSH Cordis insert 补丁层
-├── lib/
-│   └── index.js                           # 零依赖 ESM Cordis 插件入口
-├── scripts/
-│   └── test_dsh_compat.mjs                # 多版本 DSH 自动化兼容性测试脚本
-├── skills/
-│   └── workspace-file-hygiene/
-│       ├── SKILL.md                       # 跨宿主标准 Agent Skill 主指令 (v3.2.2)
-│       ├── scripts/
-│       │   └── check_file_hygiene.py      # 零依赖、文件系统优先检查脚本 (v3.2.2)
-│       └── assets/
-│           ├── AGENTS_hygiene_snippet.md  # 项目常驻规则片段
-│           ├── icon-readme.png            # 256×256 轻量图标 (~33 KiB，用于 npm/DSH 元信息与 README)
-│           └── icon.png                   # 1024×1024 高清母图
-├── README.md
-├── README.en.md
-└── LICENSE
+请帮我安装 workspace-file-hygiene 插件（https://github.com/ZlHou/Workspace-File-Hygiene），如果当前环境支持 DSH 插件请优先使用 dsh plugin add workspace-file-hygiene，否则将其作为 Skill 安装到当前项目的 .agents/skills/ 目录。
 ```
 
-## 多平台安装方式
-
-- **DSH（npm bundle 插件，推荐）**：`dsh plugin add workspace-file-hygiene`（或指定 profile：`dsh plugin --profile <name> add workspace-file-hygiene`）。本地 tarball 安装：`dsh plugin add ./workspace-file-hygiene-3.2.4.tgz`。
-- **DSH（插件 UI）**：Plugins → Add plugin，填入仓库 URL 或本地路径（原生识别 `.claude-plugin/plugin.json`、`package.json` 与 `skills/`）。
-- **DSH / Codex / Antigravity (`agy`)（Skill）**：拷入 `<project>/.agents/skills/workspace-file-hygiene` 三端共用。
-- **Claude Code**：`claude --plugin-dir ./workspace-file-hygiene` 或拷入 `~/.claude/skills/workspace-file-hygiene`。
-- **OpenCode**：拷入 `.opencode/skills/workspace-file-hygiene` 或 `~/.config/opencode/skills/workspace-file-hygiene`。
-
-## 发布到 npm 与 DSH 兼容性测试
-
-本仓库已配置 GitHub Actions **npm Trusted Publishing（OIDC + Provenance）**（[.github/workflows/publish.yml](.github/workflows/publish.yml)），创建新的 GitHub Release（如 `v3.2.4`）即可自动发布到 npm。
+### 方式二：通过 npm / DSH CLI 安装
 
 ```bash
-# 本地打包并检查 tarball 内容
-npm pack
+# DSH 插件安装（推荐）
+dsh plugin add workspace-file-hygiene
+# 或指定 profile
+dsh plugin --profile web add workspace-file-hygiene
 
-# 手动发布（如需首次本地发布）
-npm login
-npm publish --access public
-
-# 运行 DSH 代表性版本兼容矩阵（安装 -> plugin add -> --dump-config -> SkillRegistry 挂载与卸载）
-node scripts/test_dsh_compat.mjs
-
-# 扫描 npm 上全部已发布的 @deepseek-ai/dsh 版本
-node scripts/test_dsh_compat.mjs --all
+# 直接通过 npm 下载包
+npm install workspace-file-hygiene
 ```
 
-### 已实测 DSH 兼容性矩阵（Node `v22.23.5`，全量 57 个已发布版本）
+> DSH 用户也可在 **Plugins → Add plugin** 中直接搜索/填入 `workspace-file-hygiene` 或本仓库地址。
 
-全量执行 `node scripts/test_dsh_compat.mjs --all` 覆盖 npm 上 `0.0.1-rc.1` ~ `0.4.0-alpha.1` 共 **57 个版本**：
-- **53 / 57 完全通过**（`install`、`dsh plugin add`、`--dump-config`、`SkillRegistry` 挂载/读取/卸载全部 `pass`）。
-- 仅 **4 个历史版本**在宿主侧失败（均非本插件本身问题）：
-  - `0.0.1-rc.1`：`install` 阶段依赖解析失败
-  - `0.0.1-rc.2`：`install` 阶段报 `No authorization header was set for the request.`
-  - `0.1.6-alpha.1`：`dsh plugin add` 在 `@deepseek-ai/dsh/lib/bin.js:168:23` 异常退出
-  - `0.2.3-alpha.1`：`dsh plugin add` 在 `@deepseek-ai/dsh/lib/bin.js:25:33` 异常退出
+## DSH 兼容性说明
 
-代表性分水岭版本结果：
+覆盖 `0.0.1-rc.1` ~ `0.4.0-alpha.1` 共 **57 个已发布版本**（Node `v22.23.5`）：
+- **53 / 57 完全通过**（安装、加载、配置合入与技能注册均正常）。
+- 仅 **4 个历史版本**存在宿主侧已知问题（均非本插件本身问题）：
+  - `0.0.1-rc.1`：宿主安装依赖解析失败
+  - `0.0.1-rc.2`：宿主安装报 `No authorization header was set for the request.`
+  - `0.1.6-alpha.1`：宿主 `dsh plugin add` 异常退出（`lib/bin.js:168:23`）
+  - `0.2.3-alpha.1`：宿主 `dsh plugin add` 异常退出（`lib/bin.js:25:33`）
 
-| DSH 版本 | DSH `engines.node` | Install | `plugin add` | `--dump-config` | Runtime Mount |
-| --- | --- | --- | --- | --- | --- |
-| `0.0.1-rc.5` | - | pass | pass | pass | pass |
-| `0.1.0-rc.8` | - | pass | pass | pass | pass |
-| `0.2.0-rc.2` | - | pass | pass | pass | pass |
-| `0.2.2-rc.5` | `>=24.9.0` | pass | pass | pass | pass |
-| `0.2.3-alpha.4` | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
-| `0.3.0-rc.4` (`latest`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
-| `0.3.0-rc.5` (`next`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
-| `0.4.0-alpha.1` (`alpha`) | `^24.22.3 \|\| >=26.13.1` | pass | pass | pass | pass |
+代表性版本结果：
 
-> 说明：本插件本身为零依赖纯 ESM JavaScript（无 `prepare` 构建脚本），且不锁定 `@deepseek-ai/*` peer 版本范围；上述 `engines.node` 约束来自 `@deepseek-ai/dsh` 宿主自身。
+| DSH 版本 | DSH `engines.node` | 状态 |
+| --- | --- | --- |
+| `0.0.1-rc.5` | - | pass |
+| `0.1.0-rc.8` | - | pass |
+| `0.2.0-rc.2` | - | pass |
+| `0.2.2-rc.5` | `>=24.9.0` | pass |
+| `0.2.3-alpha.4` | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.3.0-rc.4` (`latest`) | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.3.0-rc.5` (`next`) | `^24.22.3 \|\| >=26.13.1` | pass |
+| `0.4.0-alpha.1` (`alpha`) | `^24.22.3 \|\| >=26.13.1` | pass |
+
+> 说明：本插件为零依赖纯 ESM JavaScript，不锁定 `@deepseek-ai/*` 版本范围；上表 `engines.node` 约束来自 `@deepseek-ai/dsh` 宿主自身。
 
 ## 校验脚本用法（兼容 Windows / Linux / macOS）
 
