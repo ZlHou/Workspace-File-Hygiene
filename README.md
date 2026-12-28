@@ -119,3 +119,9 @@ python skills/workspace-file-hygiene/scripts/check_file_hygiene.py --check-path 
 ## License
 
 MIT
+
+## DSH Plugin Listing
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) (`https://dsh-plugin.org/`) to list this repository and display its plugin information.
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库并展示插件信息。

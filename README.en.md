@@ -119,3 +119,7 @@ Exit codes: `0` pass (or warnings only), `1` blocking errors found, `2` target p
 ## License
 
 MIT
+
+## DSH Plugin Listing
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) (`https://dsh-plugin.org/`) to list this repository and display its plugin information.
