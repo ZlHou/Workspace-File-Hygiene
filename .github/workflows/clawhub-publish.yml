@@ -1,0 +1,50 @@
+name: Publish to ClawHub
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview publish plan without uploading to ClawHub
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-clawhub:
+    name: Publish plugin & skill to ClawHub
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install ClawHub CLI
+        run: npm install -g clawhub
+
+      - name: Verify package hygiene
+        run: python3 skills/workspace-file-hygiene/scripts/check_file_hygiene.py --scan . --strict-all
+
+      - name: Publish OpenClaw package to ClawHub
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            clawhub package publish . --family code-plugin --dry-run
+            exit 0
+          fi
+          if [ -z "$CLAWHUB_TOKEN" ]; then
+            echo "::notice::CLAWHUB_TOKEN secret is not configured; running dry-run instead."
+            clawhub package publish . --family code-plugin --dry-run
+            exit 0
+          fi
+          clawhub package publish . --family code-plugin

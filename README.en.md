@@ -6,7 +6,7 @@
   <a href="README.md">中文</a> | English
 </p>
 
-<h1 align="center">Workspace File Hygiene (v3.2.7)</h1>
+<h1 align="center">Workspace File Hygiene (v3.2.8)</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/v/workspace-file-hygiene?style=flat-square&color=0969da" alt="npm version" height="20" /></a>

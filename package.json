@@ -1,6 +1,6 @@
 {
   "name": "workspace-file-hygiene",
-  "version": "3.2.7",
+  "version": "3.2.8",
   "description": "AI代码文件结构规范（Workspace File Hygiene）：文件系统优先、三层目录、tmpclaude-* 拦截、--json 报告与智能内聚性评估，兼容 DSH、OpenClaw、Claude Code、Codex、Antigravity (agy) 与 OpenCode。",
   "type": "module",
   "main": "./lib/index.js",
@@ -36,7 +36,14 @@
   "openclaw": {
     "extensions": [
       "./lib/openclaw.js"
-    ]
+    ],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.3.24-beta.2"
+    },
+    "build": {
+      "openclawVersion": "2026.12.22"
+    }
   },
   "keywords": [
     "dsh-plugin",

@@ -6,7 +6,7 @@
   中文 | <a href="README.en.md">English</a>
 </p>
 
-<h1 align="center">AI代码文件结构规范（Workspace File Hygiene v3.2.7）</h1>
+<h1 align="center">AI代码文件结构规范（Workspace File Hygiene v3.2.8）</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/v/workspace-file-hygiene?style=flat-square&color=0969da" alt="npm version" height="20" /></a>
