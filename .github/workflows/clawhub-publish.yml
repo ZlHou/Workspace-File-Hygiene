@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   publish-clawhub:
@@ -47,4 +46,5 @@ jobs:
             clawhub package publish . --family code-plugin --dry-run
             exit 0
           fi
-          clawhub package publish . --family code-plugin
+          clawhub --no-input login --token "$CLAWHUB_TOKEN" --label "github-actions"
+          clawhub --no-input package publish . --family code-plugin
