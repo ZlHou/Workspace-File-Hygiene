@@ -6,7 +6,7 @@
   中文 | <a href="README.en.md">English</a>
 </p>
 
-<h1 align="center">AI代码文件结构规范（Workspace File Hygiene v3.2.6）</h1>
+<h1 align="center">AI代码文件结构规范（Workspace File Hygiene v3.2.7）</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/v/workspace-file-hygiene?style=flat-square&color=0969da" alt="npm version" height="20" /></a>
@@ -21,37 +21,40 @@
 
 AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先**，有无 Git 均可直接运行）。覆盖提示层（`AGENTS.md` 嵌套规则）、验证层（`pre-commit` / `--json` CI 门禁）与强制层（Hook 三件套说明），拦截纯数字命名（`1.py`、`2.md`）、`tmpclaude-*`、开头/后缀序号、重复副本（`report(1).md`）、临时文件、产物层污染、根目录散落与过深层级，并对空目录、重复内容与低内聚目录给出结构化提示。
 
-**同时兼容**：DeepSeek Harness (**DSH**)、**Claude Code**、**Codex**、**Antigravity (`agy`)**、**OpenCode**，并附 GitHub Copilot / Cursor 规则接入说明。
+**同时兼容**：DeepSeek Harness (**DSH**)、**OpenClaw**、**Claude Code**、**Codex**、**Antigravity (`agy`)**、**OpenCode**，并附 GitHub Copilot / Cursor 规则接入说明。
 
 ## Trust Signals（安装、权限与可信信息）
 
 | 维度 | 说明 |
 | --- | --- |
-| **安装命令（Install）** | `dsh plugin add workspace-file-hygiene`（指定 profile：`dsh plugin --profile web add workspace-file-hygiene`） |
+| **安装命令（Install）** | DSH：`dsh plugin add workspace-file-hygiene`（指定 profile：`dsh plugin --profile web add workspace-file-hygiene`）<br>OpenClaw：`openclaw plugins install npm:workspace-file-hygiene` |
 | **支持 Profile（Supported Profiles）** | 支持任意挂载 `ctx.skills` 服务的 DSH profile（如 `web`、`headless`、`default` / 自定义 profile）；仅注入本技能，不影响其他插件 |
 | **许可证（License）** | [MIT](LICENSE) |
 | **安全与依赖** | **0 运行时依赖**、无安装期构建脚本、无压缩/混淆代码 |
-| **权限边界（Permissions）** | - DSH 插件运行时：**无文件读取/写入、无网络请求、无子进程调用、无环境变量读取**，仅在内存中向 `ctx.skills` 注册静态技能说明<br>- 校验脚本 [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py)：仅在用户、Agent 或 Hook 显式调用时执行**只读**目录遍历与命名检查，不会自动删除或修改文件 |
+| **权限边界（Permissions）** | - DSH / OpenClaw 插件运行时：**无文件读取/写入、无网络请求、无子进程调用、无环境变量读取**，仅注册静态技能说明<br>- 校验脚本 [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py)：仅在用户、Agent 或 Hook 显式调用时执行**只读**目录遍历与命名检查，不会自动删除或修改文件 |
 | **界面截图（Screenshots）** | 本插件为无界面（headless）Skill / 规则插件，不注入自定义 Web UI 面板（顶部图标即插件商店图标） |
-| **兼容性说明（Compatibility）** | - DSH：已实测 `0.0.1-rc.1` ~ `0.4.0-rc.1` 共 **60 个已发布版本**，**56 / 60 完全通过**（详见下方兼容性表）<br>- 宿主 Node 要求：本插件无硬性版本锁，表中的 `engines.node` 来自 `@deepseek-ai/dsh` 宿主<br>- 其他宿主：兼容 Claude Code、Codex、Antigravity (`agy`)、OpenCode<br>- 校验脚本：兼容 Windows / Linux / macOS，纯标准库 Python |
+| **兼容性说明（Compatibility）** | - DSH：已实测 `0.0.1-rc.1` ~ `0.4.0-rc.1` 共 **60 个已发布版本**，**56 / 60 完全通过**（详见下方兼容性表）<br>- OpenClaw：提供原生 `openclaw.plugin.json` 与 `lib/openclaw.js`（`skills: ["./skills"]`）<br>- 宿主 Node 要求：本插件无硬性版本锁，表中的 `engines.node` 来自 `@deepseek-ai/dsh` 宿主<br>- 其他宿主：兼容 Claude Code、Codex、Antigravity (`agy`)、OpenCode<br>- 校验脚本：兼容 Windows / Linux / macOS，纯标准库 Python |
 
 ## 安装方式
 
 ### 方式一：通过 Agent 对话安装（推荐）
 
-直接对你的 AI Agent（DSH、Claude Code、Codex、Antigravity、OpenCode 等）发送以下指令即可自动完成安装：
+直接对你的 AI Agent（DSH、OpenClaw、Claude Code、Codex、Antigravity、OpenCode 等）发送以下指令即可自动完成安装：
 
 ```text
-请帮我安装 workspace-file-hygiene 插件（https://github.com/ZlHou/Workspace-File-Hygiene），如果当前环境支持 DSH 插件请优先使用 dsh plugin add workspace-file-hygiene，否则将其作为 Skill 安装到当前项目的 .agents/skills/ 目录。
+请帮我安装 workspace-file-hygiene 插件（https://github.com/ZlHou/Workspace-File-Hygiene），如果当前环境支持 DSH 插件请优先使用 dsh plugin add workspace-file-hygiene；如果是 OpenClaw 请使用 openclaw plugins install npm:workspace-file-hygiene；否则将其作为 Skill 安装到当前项目的 .agents/skills/ 目录。
 ```
 
-### 方式二：通过 npm / DSH CLI 安装
+### 方式二：通过 npm / CLI 安装
 
 ```bash
 # DSH 插件安装（推荐）
 dsh plugin add workspace-file-hygiene
 # 或指定 profile
 dsh plugin --profile web add workspace-file-hygiene
+
+# OpenClaw 原生插件安装
+openclaw plugins install npm:workspace-file-hygiene
 
 # 直接通过 npm 下载包
 npm install workspace-file-hygiene

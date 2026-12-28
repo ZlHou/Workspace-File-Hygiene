@@ -75,6 +75,7 @@ ROOT_ALLOWED_EXACT = {
     "package-lock.json",
     "pnpm-lock.yaml",
     "cordis.patch.yml",
+    "openclaw.plugin.json",
     "tsconfig.json",
     "Cargo.toml",
     "Cargo.lock",

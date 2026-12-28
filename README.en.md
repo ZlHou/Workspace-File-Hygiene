@@ -6,7 +6,7 @@
   <a href="README.md">中文</a> | English
 </p>
 
-<h1 align="center">Workspace File Hygiene (v3.2.6)</h1>
+<h1 align="center">Workspace File Hygiene (v3.2.7)</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/workspace-file-hygiene"><img src="https://img.shields.io/npm/v/workspace-file-hygiene?style=flat-square&color=0969da" alt="npm version" height="20" /></a>
@@ -21,37 +21,40 @@
 
 A **filesystem-first** workspace and documentation hygiene plugin / Agent Skill for AI-assisted coding (works with or without Git). It covers the prompt layer (nested `AGENTS.md` rules), verification layer (`pre-commit` / `--json` CI gates), and enforcement layer (3-hook setup guide). It blocks pure-numeric names (`1.py`, `2.md`), `tmpclaude-*`, leading/trailing sequence numbers, duplicate copies (`report(1).md`), temporary files, polluted output layers, root-level stray files, and excessive nesting depth, while reporting structured warnings for empty directories, duplicate file content, and low-cohesion folders.
 
-**Compatible with**: DeepSeek Harness (**DSH**), **Claude Code**, **Codex**, **Antigravity (`agy`)**, and **OpenCode** (plus guidance for GitHub Copilot and Cursor rules).
+**Compatible with**: DeepSeek Harness (**DSH**), **OpenClaw**, **Claude Code**, **Codex**, **Antigravity (`agy`)**, and **OpenCode** (plus guidance for GitHub Copilot and Cursor rules).
 
 ## Trust Signals
 
 | Signal | Details |
 | --- | --- |
-| **Install command** | `dsh plugin add workspace-file-hygiene` (or target a profile: `dsh plugin --profile web add workspace-file-hygiene`) |
+| **Install command** | DSH: `dsh plugin add workspace-file-hygiene` (or target a profile: `dsh plugin --profile web add workspace-file-hygiene`)<br>OpenClaw: `openclaw plugins install npm:workspace-file-hygiene` |
 | **Supported profiles** | Any DSH profile mounting `ctx.skills` (e.g. `web`, `headless`, `default`, or custom profiles); contributes only this skill without modifying other plugins |
 | **License** | [MIT](LICENSE) |
 | **Security & dependencies** | **Zero runtime dependencies**, no install-time build scripts, unminified readable code |
-| **Permissions** | - DSH plugin runtime: **no filesystem reads/writes, no network requests, no subprocesses, and no environment variable reads**; registers static skill instructions in memory on `ctx.skills`<br>- Checker script [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py): runs only when explicitly invoked by the user, agent, or hook; performs **read-only** directory/name scanning and never deletes or modifies files |
+| **Permissions** | - DSH / OpenClaw plugin runtime: **no filesystem reads/writes, no network requests, no subprocesses, and no environment variable reads**; registers static skill instructions only<br>- Checker script [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py): runs only when explicitly invoked by the user, agent, or hook; performs **read-only** directory/name scanning and never deletes or modifies files |
 | **Screenshots** | Headless skill/rules bundle with no custom Web UI panels (the plugin marketplace icon is shown above) |
-| **Compatibility notes** | - DSH: tested across **60 published versions** (`0.0.1-rc.1` – `0.4.0-rc.1`), **56 / 60 passed completely** (see table below)<br>- Node.js: no host version lock declared by this plugin; `engines.node` below comes from `@deepseek-ai/dsh`<br>- Other hosts: Claude Code, Codex, Antigravity (`agy`), OpenCode<br>- Checker script: Windows / Linux / macOS, stdlib-only Python |
+| **Compatibility notes** | - DSH: tested across **60 published versions** (`0.0.1-rc.1` – `0.4.0-rc.1`), **56 / 60 passed completely** (see table below)<br>- OpenClaw: native `openclaw.plugin.json` manifest + `lib/openclaw.js` (`skills: ["./skills"]`)<br>- Node.js: no host version lock declared by this plugin; `engines.node` below comes from `@deepseek-ai/dsh`<br>- Other hosts: Claude Code, Codex, Antigravity (`agy`), OpenCode<br>- Checker script: Windows / Linux / macOS, stdlib-only Python |
 
 ## Installation
 
 ### Option 1: Install via Agent Conversation (Recommended)
 
-Send the following prompt to your AI agent (DSH, Claude Code, Codex, Antigravity, OpenCode, etc.) to install automatically:
+Send the following prompt to your AI agent (DSH, OpenClaw, Claude Code, Codex, Antigravity, OpenCode, etc.) to install automatically:
 
 ```text
-Please install the workspace-file-hygiene plugin (https://github.com/ZlHou/Workspace-File-Hygiene). If DSH plugins are supported in this environment, prefer running `dsh plugin add workspace-file-hygiene`; otherwise install it as a Skill under `.agents/skills/`.
+Please install the workspace-file-hygiene plugin (https://github.com/ZlHou/Workspace-File-Hygiene). If DSH plugins are supported, run `dsh plugin add workspace-file-hygiene`; if OpenClaw is used, run `openclaw plugins install npm:workspace-file-hygiene`; otherwise install it as a Skill under `.agents/skills/`.
 ```
 
-### Option 2: Install via npm / DSH CLI
+### Option 2: Install via npm / CLI
 
 ```bash
 # Install as a DSH plugin (recommended)
 dsh plugin add workspace-file-hygiene
 # Or target a specific profile
 dsh plugin --profile web add workspace-file-hygiene
+
+# Install as a native OpenClaw plugin
+openclaw plugins install npm:workspace-file-hygiene
 
 # Or install the package directly from npm
 npm install workspace-file-hygiene

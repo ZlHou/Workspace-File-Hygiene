@@ -1,0 +1,13 @@
+{
+  "id": "workspace-file-hygiene",
+  "name": "Workspace File Hygiene",
+  "description": "AI代码文件结构规范（Workspace File Hygiene）：文件系统优先、三层目录、tmpclaude-* 拦截、--json 报告与智能内聚性评估。",
+  "skills": [
+    "./skills"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
