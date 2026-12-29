@@ -17,6 +17,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-1a7f37?style=flat-square" alt="zero dependencies" height="20" />
   <img src="https://img.shields.io/badge/DSH-56%2F60%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-57606a?style=flat-square" alt="supported platforms" height="20" />
+  <a href="https://dsh-plugin.org/plugins/zlhou/workspace-file-hygiene"><img src="https://dsh-plugin.org/badges/listed.svg" alt="Listed on dsh-plugin.org" height="20" /></a>
 </p>
 
 AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先**，有无 Git 均可直接运行）。覆盖提示层（`AGENTS.md` 嵌套规则）、验证层（`pre-commit` / `--json` CI 门禁）与强制层（Hook 三件套说明），拦截纯数字命名（`1.py`、`2.md`）、`tmpclaude-*`、开头/后缀序号、重复副本（`report(1).md`）、临时文件、产物层污染、根目录散落与过深层级，并对空目录、重复内容与低内聚目录给出结构化提示。

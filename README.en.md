@@ -17,6 +17,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-1a7f37?style=flat-square" alt="zero dependencies" height="20" />
   <img src="https://img.shields.io/badge/DSH-56%2F60%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-57606a?style=flat-square" alt="supported platforms" height="20" />
+  <a href="https://dsh-plugin.org/plugins/zlhou/workspace-file-hygiene"><img src="https://dsh-plugin.org/badges/listed.svg" alt="Listed on dsh-plugin.org" height="20" /></a>
 </p>
 
 A **filesystem-first** workspace and documentation hygiene plugin / Agent Skill for AI-assisted coding (works with or without Git). It covers the prompt layer (nested `AGENTS.md` rules), verification layer (`pre-commit` / `--json` CI gates), and enforcement layer (3-hook setup guide). It blocks pure-numeric names (`1.py`, `2.md`), `tmpclaude-*`, leading/trailing sequence numbers, duplicate copies (`report(1).md`), temporary files, polluted output layers, root-level stray files, and excessive nesting depth, while reporting structured warnings for empty directories, duplicate file content, and low-cohesion folders.
