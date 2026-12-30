@@ -59,13 +59,15 @@
     "0.4.0-alpha.1",
     "0.4.0-alpha.2",
     "0.4.0-alpha.3",
-    "0.4.0-rc.1"
+    "0.4.0-rc.1",
+    "0.4.0-rc.2",
+    "0.4.1-alpha.1"
   ],
-  "totalCount": 60,
-  "passedCount": 56,
+  "totalCount": 62,
+  "passedCount": 58,
   "failedCount": 4,
-  "latest": "0.4.0-rc.1",
-  "next": "0.4.0-rc.1",
-  "alpha": "0.4.0-alpha.3",
-  "lastChecked": "2026-12-28T02:53:27.158Z"
+  "latest": "0.4.0-rc.2",
+  "next": "0.4.0-rc.2",
+  "alpha": "0.4.1-alpha.1",
+  "lastChecked": "2026-12-30T01:47:58.965Z"
 }
