@@ -15,7 +15,7 @@
   <a href="https://github.com/ZlHou/Workspace-File-Hygiene/commits/main"><img src="https://img.shields.io/github/last-commit/ZlHou/Workspace-File-Hygiene?style=flat-square&color=8250df" alt="last commit" height="20" /></a>
   <br />
   <img src="https://img.shields.io/badge/dependencies-0-1a7f37?style=flat-square" alt="zero dependencies" height="20" />
-  <img src="https://img.shields.io/badge/DSH-58%2F62%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
+  <img src="https://img.shields.io/badge/DSH-59%2F63%20versions-0969da?style=flat-square" alt="DSH compatibility" height="20" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-57606a?style=flat-square" alt="supported platforms" height="20" />
   <a href="https://dsh-plugin.org/plugins/zlhou/workspace-file-hygiene"><img src="https://dsh-plugin.org/badges/listed.svg" alt="Listed on dsh-plugin.org" height="20" /></a>
 </p>
@@ -34,7 +34,7 @@ AI 代码与文档目录卫生规范插件 / Agent Skill（**文件系统优先*
 | **安全与依赖** | **0 运行时依赖**、无安装期构建脚本、无压缩/混淆代码 |
 | **权限边界（Permissions）** | - DSH / OpenClaw 插件运行时：**无文件读取/写入、无网络请求、无子进程调用、无环境变量读取**，仅注册静态技能说明<br>- 校验脚本 [check_file_hygiene.py](skills/workspace-file-hygiene/scripts/check_file_hygiene.py)：仅在用户、Agent 或 Hook 显式调用时执行**只读**目录遍历与命名检查，不会自动删除或修改文件 |
 | **界面截图（Screenshots）** | 本插件为无界面（headless）Skill / 规则插件，不注入自定义 Web UI 面板（顶部图标即插件商店图标） |
-| **兼容性说明（Compatibility）** | - DSH：已实测 `0.0.1-rc.1` ~ `0.4.1-alpha.1` 共 **62 个已发布版本**，**58 / 62 完全通过**（详见下方兼容性表）<br>- OpenClaw：提供原生 `openclaw.plugin.json` 与 `lib/openclaw.js`（`skills: ["./skills"]`）<br>- 宿主 Node 要求：本插件无硬性版本锁，表中的 `engines.node` 来自 `@deepseek-ai/dsh` 宿主<br>- 其他宿主：兼容 Claude Code、Codex、Antigravity (`agy`)、OpenCode<br>- 校验脚本：兼容 Windows / Linux / macOS，纯标准库 Python |
+| **兼容性说明（Compatibility）** | - DSH：已实测 `0.0.1-rc.1` ~ `0.4.1-alpha.2` 共 **63 个已发布版本**，**59 / 63 完全通过**（详见下方兼容性表）<br>- OpenClaw：提供原生 `openclaw.plugin.json` 与 `lib/openclaw.js`（`skills: ["./skills"]`）<br>- 宿主 Node 要求：本插件无硬性版本锁，表中的 `engines.node` 来自 `@deepseek-ai/dsh` 宿主<br>- 其他宿主：兼容 Claude Code、Codex、Antigravity (`agy`)、OpenCode<br>- 校验脚本：兼容 Windows / Linux / macOS，纯标准库 Python |
 
 ## 安装方式
 
@@ -65,8 +65,8 @@ npm install workspace-file-hygiene
 
 ## DSH 兼容性说明
 
-覆盖 `0.0.1-rc.1` ~ `0.4.1-alpha.1` 共 **62 个已发布版本**（Node `v22.23.5`）：
-- **58 / 62 完全通过**（安装、加载、配置合入与技能注册均正常）。
+覆盖 `0.0.1-rc.1` ~ `0.4.1-alpha.2` 共 **63 个已发布版本**（Node `v22.23.5`）：
+- **59 / 63 完全通过**（安装、加载、配置合入与技能注册均正常）。
 - 仅 **4 个历史版本**存在宿主侧已知问题（均非本插件本身问题）：
   - `0.0.1-rc.1`：宿主安装依赖解析失败
   - `0.0.1-rc.2`：宿主安装报 `No authorization header was set for the request.`
